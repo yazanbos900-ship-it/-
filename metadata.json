@@ -1,0 +1,6 @@
+{
+  "name": "Wasit Plus",
+  "description": "تطبيق الإعلانات المبوبة والسوق التجاري وسيط بلاس - Classified Ads & Marketplace",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
