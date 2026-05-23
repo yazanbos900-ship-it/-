@@ -50,7 +50,7 @@ fun SellerDashboardScreen(viewModel: MarketplaceViewModel, modifier: Modifier = 
     ) {
         // App Bar
         TopAppBar(
-            title = { Text("لوحة تحكم البائع 📈", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+            title = { Text("لوحة تحكم البائع", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
         )
 
@@ -153,7 +153,7 @@ fun SellerDashboardScreen(viewModel: MarketplaceViewModel, modifier: Modifier = 
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
-                                Text("نصيحة تسويقية ⚡", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text("نصيحة تسويقية", fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text("الإعلانات التي تحتوي على صور واضحة وتفاصيل دقيقة في الوصف تحظى بنسبة تفاعل ومشاهدات أعلى بـ 75٪ مقارنة بالإعلانات الأخرى. احرص على تزويد المشتري بكافة التوضيحات لتقليل المحادثات الطويلة واستكمال البيع سريعاً.", fontSize = 11.sp, color = Color.DarkGray)
                             }
@@ -294,7 +294,7 @@ fun SellerListingManager(ads: List<AdEntity>, viewModel: MarketplaceViewModel, i
                                         shape = RoundedCornerShape(6.dp),
                                         colors = ButtonDefaults.outlinedButtonColors(contentColor = BrandGreen)
                                     ) {
-                                        Text("تم البيع 🤝", fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                        Text("تم البيع", fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                     }
 
                                     // Delete listing trigger
@@ -305,7 +305,7 @@ fun SellerListingManager(ads: List<AdEntity>, viewModel: MarketplaceViewModel, i
                                         shape = RoundedCornerShape(6.dp),
                                         colors = ButtonDefaults.buttonColors(containerColor = Color.Red)
                                     ) {
-                                        Text("حذف 🗑️", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                        Text("حذف", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
                                     }
                                 }
                             }

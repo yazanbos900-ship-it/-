@@ -119,9 +119,9 @@ fun AdDetailsScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifi
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     val statusText = when (ad.status) {
-                        "SOLD" -> "مباع 🔴"
-                        "PENDING" -> "قيد المراجعة 🕒"
-                        else -> "نشط ومتاح ✅"
+                        "SOLD" -> "مباع"
+                        "PENDING" -> "قيد المراجعة"
+                        else -> "نشط ومتاح"
                     }
                     Text(statusText, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
@@ -333,7 +333,7 @@ fun AdDetailsScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifi
                     .padding(10.dp)
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
-                    Text("الإبلاغ عن محتوى مخالف أو احتيالي 🛡️", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text("الإبلاغ عن محتوى مخالف أو احتيالي", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(10.dp))
                     Text("يرجى اختيار أو كتابة سبب اعتراضك وسيقوم مراقبو الجودة بالتحقيق فيه وتجميد الحساب إذا تعين.", fontSize = 12.sp, color = Color.Gray)
                     Spacer(modifier = Modifier.height(14.dp))
@@ -404,7 +404,7 @@ fun AdDetailsScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifi
                     .padding(8.dp)
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
-                    Text("إجراءات الشراء الآمن والطلب الجديد 📦", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text("إجراءات الشراء الآمن والطلب الجديد", fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text("سيتم تحييد وحفظ قيمة السلعة لخدمة الضمان والوسيط الآمن لمنع المنازعات الإلكترونية.", fontSize = 12.sp, color = Color.Gray)
 
@@ -495,7 +495,7 @@ fun AdDetailsScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifi
                                     viewModel.processCheckout(clientName, clientPhone, clientAddress, selectedPayment)
                                     showBuyModal = false
                                 } else {
-                                    viewModel.addNotification("خطأ في الطلب ⚠️", "يرجى تعبئة كافة الحقول والعناوين لإرسال وتوصيل المنتج بنجاح.")
+                                    viewModel.addNotification("خطأ في الطلب", "يرجى تعبئة كافة الحقول والعناوين لإرسال وتوصيل المنتج بنجاح.")
                                 }
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),

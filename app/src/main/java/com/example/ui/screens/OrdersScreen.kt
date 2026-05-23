@@ -42,7 +42,7 @@ fun OrdersScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
     ) {
         // App header
         TopAppBar(
-            title = { Text("مشترياتي وطلبات الشحن 📦", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+            title = { Text("مشترياتي وطلبات الشحن", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
         )
 
@@ -113,9 +113,9 @@ fun OrderTrackingCard(order: OrderEntity, viewModel: MarketplaceViewModel) {
                 ) {
                     Text(
                         text = when (order.status) {
-                            "PROCESSING" -> "جاري تجهيز الشحنة 🕒"
-                            "SHIPPED" -> "تم التوصيل وسريان الضمان البنكي ✅"
-                            else -> "قيد التوصيل 🚚"
+                            "PROCESSING" -> "جاري تجهيز الشحنة"
+                            "SHIPPED" -> "تم التوصيل وسريان الضمان البنكي"
+                            else -> "قيد التوصيل"
                         },
                         color = BrandGreenDark,
                         fontSize = 11.sp,

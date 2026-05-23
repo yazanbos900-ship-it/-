@@ -76,7 +76,7 @@ fun ChatsScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) 
             ) {
                 // Chats Title
                 TopAppBar(
-                    title = { Text("محادثاتي الفورية 💬", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+                    title = { Text("محادثاتي الفورية", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
                 )
 

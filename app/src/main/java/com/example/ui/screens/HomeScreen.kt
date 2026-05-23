@@ -373,7 +373,7 @@ fun FeaturedAdsBanner(featuredAds: List<AdEntity>, viewModel: MarketplaceViewMod
                         .background(Color(0xFFF59E0B), RoundedCornerShape(4.dp))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 ) {
-                    Text("إعلان مميز 🔥", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text("إعلان مميز", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(

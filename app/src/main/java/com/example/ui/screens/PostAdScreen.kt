@@ -96,7 +96,7 @@ fun PostAdScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
     ) {
         // App Header
         TopAppBar(
-            title = { Text("أضف إعلان جديد للبيع 📢", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+            title = { Text("أضف إعلان جديد للبيع", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
         )
 
@@ -355,7 +355,7 @@ fun PostAdScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
                     colors = ButtonDefaults.buttonColors(containerColor = BrandGreen)
                 ) {
                     Text(
-                        if (currentStep == 3) "انشر الإعلان للمراجعة 🚀" else "التالي",
+                        if (currentStep == 3) "انشر الإعلان للمراجعة" else "التالي",
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )

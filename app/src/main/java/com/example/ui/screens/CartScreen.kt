@@ -55,7 +55,7 @@ fun CartScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
     ) {
         // App top header
         TopAppBar(
-            title = { Text("سلة المشتريات الآمنة 🛒", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+            title = { Text("سلة المشتريات الآمنة", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
             actions = {
                 if (cartItems.isNotEmpty()) {
                     IconButton(onClick = { viewModel.clearCart() }) {
@@ -164,7 +164,7 @@ fun CartScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
                     .padding(8.dp)
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
-                    Text("إجراءات الشراء والدفع المضمون 🛡️", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text("إجراءات الشراء والدفع المضمون", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text("ستقوم خدمة وسيط بلاس بخصم القيمة وحجزها لحين تأكيد تسلم السلعة من شركة الشحن لضمان حقك بالكامل.", fontSize = 11.sp, color = Color.Gray)
 
@@ -254,7 +254,7 @@ fun CartScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
                                     viewModel.processCheckout(fullName, phoneNo, deliveryAddr, paymentMethod)
                                     showCheckoutModal = false
                                 } else {
-                                    viewModel.addNotification("خطأ في عملية الدفع ⚠️", "يرجى تعبئة كافة الحقول وكتابة عنوان السكن لتمرير الشحنة بشكل سليم.")
+                                    viewModel.addNotification("خطأ في عملية الدفع", "يرجى تعبئة كافة الحقول وكتابة عنوان السكن لتمرير الشحنة بشكل سليم.")
                                 }
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),

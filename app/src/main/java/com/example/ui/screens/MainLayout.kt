@@ -47,9 +47,14 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
 
     var showNotificationsDrawer by remember { mutableStateOf(false) }
 
+    val activeUser by viewModel.currentUser.collectAsState()
+
     // RTL configuration wrap for Arabic experience
     ArabicLocaleWrapper {
-        Scaffold(
+        if (!activeUser.isLoggedIn) {
+            AuthScreen(viewModel = viewModel, modifier = Modifier.fillMaxSize())
+        } else {
+            Scaffold(
             topBar = {
                 // Global top brand bar with notification badge count
                 Surface(
@@ -321,7 +326,7 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
                                 Icon(Icons.Default.CloudOff, contentDescription = null, tint = Color.White)
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
-                                    Text("أنت تعمل حالياً في وضع عدم الاتصال 📶", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    Text("أنت تعمل حالياً في وضع عدم الاتصال", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     Text("تم تحميل السلع وبيانات المحادثات من التخزين المحلي الآمن لـ وسيط بلاس.", color = Color.White.copy(alpha = 0.8f), fontSize = 10.sp)
                                 }
                             }
@@ -358,7 +363,7 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = BrandGreen)
                                 Spacer(modifier = Modifier.width(10.dp))
-                                Text("تحديث متوفر لتطبيق وسيط بلاس! ✨", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text("تحديث متوفر لتطبيق وسيط بلاس!", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                             Spacer(modifier = Modifier.height(6.dp))
                             Text("يتوفر إصدار جديد مسرّع ومغلف (PWA Capacitor v2.4) يضم حلول دردشة أفضل وإجراءات سداد أسرع.", color = Color.LightGray, fontSize = 11.sp)
@@ -432,6 +437,7 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
             }
         }
     }
+}
 
     // Full Notifications Tray Modal dialog description
     if (showNotificationsDrawer) {
@@ -450,7 +456,7 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("مركز الإشعارات والتنبيهات 🔔", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("مركز الإشعارات والتنبيهات", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         IconButton(onClick = { showNotificationsDrawer = false }) {
                             Icon(Icons.Default.Close, contentDescription = "غلق")
                         }

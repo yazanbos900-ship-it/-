@@ -20,6 +20,11 @@ class MarketplaceRepository(private val dao: MarketplaceDao) {
 
     suspend fun incrementViews(id: Int) = dao.incrementViews(id)
 
+    // User Operations
+    val allUsers: Flow<List<UserEntity>> = dao.getAllUsers()
+    suspend fun getUserByUsername(username: String): UserEntity? = dao.getUserByUsername(username)
+    suspend fun insertUser(user: UserEntity): Long = dao.insertUser(user)
+
     // Chat / Messaging
     fun getMessagesForPartner(partner: String): Flow<List<MessageEntity>> = dao.getMessagesForPartner(partner)
 

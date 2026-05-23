@@ -58,7 +58,7 @@ fun AdminDashboardScreen(viewModel: MarketplaceViewModel, modifier: Modifier = M
     ) {
         // Top App Bar
         TopAppBar(
-            title = { Text("لوحة تحكم المشرف 🛡️ (الرصد المستمر)", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+            title = { Text("لوحة تحكم المشرف (الرصد المستمر)", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
         )
 

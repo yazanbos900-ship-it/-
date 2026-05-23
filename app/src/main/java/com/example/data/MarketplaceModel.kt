@@ -51,6 +51,15 @@ data class OrderEntity(
     val status: String = "PROCESSING" // PROCESSING, SHIPPED, DELIVERED
 )
 
+@Entity(tableName = "users")
+data class UserEntity(
+    @PrimaryKey val username: String,
+    val password: String,
+    val phone: String,
+    val isAdmin: Boolean = false,
+    val balance: Double = 50000.0
+)
+
 // ----------------------------------------------------------------
 // 2. DAOs
 // ----------------------------------------------------------------
@@ -80,6 +89,16 @@ interface MarketplaceDao {
 
     @Query("UPDATE advertisements SET viewsCount = viewsCount + 1 WHERE id = :id")
     suspend fun incrementViews(id: Int)
+
+    // User Profile persistence queries
+    @Query("SELECT * FROM users WHERE username = :username")
+    suspend fun getUserByUsername(username: String): UserEntity?
+
+    @Query("SELECT * FROM users")
+    fun getAllUsers(): Flow<List<UserEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertUser(user: UserEntity): Long
 
     // Chat / Messages queries
     @Query("SELECT * FROM messages ORDER BY timestamp ASC")
@@ -114,7 +133,7 @@ data class ChatInboxItem(
 // 3. Database
 // ----------------------------------------------------------------
 
-@Database(entities = [AdEntity::class, MessageEntity::class, OrderEntity::class], version = 1, exportSchema = false)
+@Database(entities = [AdEntity::class, MessageEntity::class, OrderEntity::class, UserEntity::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun marketplaceDao(): MarketplaceDao
 }
