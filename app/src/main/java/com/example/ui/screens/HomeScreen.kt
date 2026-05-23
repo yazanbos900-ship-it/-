@@ -42,6 +42,7 @@ import com.example.ui.theme.BrandGreenDark
 import com.example.ui.theme.BrandGreenLight
 import com.example.ui.theme.OffWhite
 import com.example.viewmodel.MarketplaceViewModel
+import com.example.viewmodel.AppCurrency
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -165,7 +166,7 @@ fun HomeScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
         ) {
             // Dynamic Promotional Banner slider (Scroll list)
             if (featuredAds.isNotEmpty() && searchQuery.isEmpty() && selectedCategory == "الكل") {
-                FeaturedAdsBanner(featuredAds = featuredAds) { adId ->
+                FeaturedAdsBanner(featuredAds = featuredAds, viewModel = viewModel) { adId ->
                     viewModel.viewAdDetails(adId)
                 }
             }
@@ -243,7 +244,7 @@ fun HomeScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(filteredAds, key = { it.id }) { ad ->
-                        AdCard(ad = ad) {
+                        AdCard(ad = ad, viewModel = viewModel) {
                             viewModel.viewAdDetails(ad.id)
                         }
                     }
@@ -255,6 +256,7 @@ fun HomeScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
     // 6. Advanced Custom Filters Dialog Screen overlay
     if (showFilterDialog) {
         FilterConfigDialog(
+            viewModel = viewModel,
             currentCategory = selectedCategory,
             currentCity = selectedCity,
             currentMin = minPrice,
@@ -278,11 +280,12 @@ fun HomeScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
 fun CategoriesQuickBar(selectedCategory: String, onSelect: (String) -> Unit) {
     val categories = listOf(
         "الكل" to Icons.Default.GridOn,
-        "سيارات" to Icons.Default.DirectionsCar,
         "عقارات" to Icons.Default.Home,
+        "سيارات" to Icons.Default.DirectionsCar,
         "إلكترونيات" to Icons.Default.PhoneAndroid,
-        "أثاث وديكور" to Icons.Default.Chair,
-        "أزياء وملابس" to Icons.Default.Checkroom
+        "وظائف" to Icons.Default.Work,
+        "خدمات" to Icons.Default.Build,
+        "أخرى" to Icons.Default.MoreHoriz
     )
 
     Row(
@@ -318,7 +321,7 @@ fun CategoriesQuickBar(selectedCategory: String, onSelect: (String) -> Unit) {
 }
 
 @Composable
-fun FeaturedAdsBanner(featuredAds: List<AdEntity>, onAdClick: (Int) -> Unit) {
+fun FeaturedAdsBanner(featuredAds: List<AdEntity>, viewModel: MarketplaceViewModel, onAdClick: (Int) -> Unit) {
     var currentIndex by remember { mutableStateOf(0) }
 
     // Auto loop effect every 5s
@@ -385,7 +388,7 @@ fun FeaturedAdsBanner(featuredAds: List<AdEntity>, onAdClick: (Int) -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "${activeAd.price} ريال",
+                        text = viewModel.formatPrice(activeAd.price),
                         color = Color(0xFFD1FAE5),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold
@@ -401,7 +404,7 @@ fun FeaturedAdsBanner(featuredAds: List<AdEntity>, onAdClick: (Int) -> Unit) {
 }
 
 @Composable
-fun AdCard(ad: AdEntity, onClick: () -> Unit) {
+fun AdCard(ad: AdEntity, viewModel: MarketplaceViewModel, onClick: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -433,7 +436,7 @@ fun AdCard(ad: AdEntity, onClick: () -> Unit) {
                         .padding(horizontal = 7.dp, vertical = 3.dp)
                 ) {
                     Text(
-                        text = "${ad.price.toInt()} ريال",
+                        text = viewModel.formatPrice(ad.price),
                         color = Color.White,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
@@ -522,6 +525,7 @@ fun AdCard(ad: AdEntity, onClick: () -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilterConfigDialog(
+    viewModel: MarketplaceViewModel,
     currentCategory: String,
     currentCity: String,
     currentMin: Double?,
@@ -534,8 +538,11 @@ fun FilterConfigDialog(
     var minPriceStr by remember { mutableStateOf(currentMin?.toString() ?: "") }
     var maxPriceStr by remember { mutableStateOf(currentMax?.toString() ?: "") }
 
-    val categories = listOf("الكل", "سيارات", "عقارات", "إلكترونيات", "أثاث وديكور", "أزياء وملابس")
-    val cities = listOf("الكل", "الرياض", "جدة", "الدمام")
+    val categories = listOf("الكل", "عقارات", "سيارات", "إلكترونيات", "وظائف", "خدمات", "أخرى")
+    val cities = listOf("الكل", "دمشق", "حلب", "حمص", "اللاذقية", "طرطوس")
+
+    val activeCurrency by viewModel.selectedCurrency.collectAsState()
+    val currencyLabelText = if (activeCurrency == AppCurrency.USD) "دولار أمريكي" else "ليرة سورية"
 
     Dialog(onDismissRequest = onDismiss) {
         Card(
@@ -598,7 +605,7 @@ fun FilterConfigDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 // Price limit fields
-                Text("نطاق السعر المطلوب (ريال)", fontSize = 12.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
+                Text("نطاق السعر المطلوب ($currencyLabelText)", fontSize = 12.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(6.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),

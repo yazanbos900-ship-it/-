@@ -71,7 +71,7 @@ fun OrdersScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(ordersList) { order ->
-                    OrderTrackingCard(order = order)
+                    OrderTrackingCard(order = order, viewModel = viewModel)
                 }
             }
         }
@@ -83,7 +83,7 @@ fun OrdersScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
 // ----------------------------------------------------------------
 
 @Composable
-fun OrderTrackingCard(order: OrderEntity) {
+fun OrderTrackingCard(order: OrderEntity, viewModel: MarketplaceViewModel) {
     val formatter = SimpleDateFormat("dd MMMM yyyy - hh:mm a", Locale("ar"))
     val formattedDate = formatter.format(Date(order.orderDate))
 
@@ -152,7 +152,7 @@ fun OrderTrackingCard(order: OrderEntity) {
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "القيمة الإجمالية المدفوعة: ${order.adPrice} ريال",
+                        text = "القيمة الإجمالية المدفوعة: ${viewModel.formatPrice(order.adPrice)}",
                         fontSize = 12.sp,
                         color = BrandGreenDark,
                         fontWeight = FontWeight.Bold

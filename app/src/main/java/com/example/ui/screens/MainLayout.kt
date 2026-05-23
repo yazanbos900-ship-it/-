@@ -27,8 +27,10 @@ import com.example.ui.theme.BrandGreen
 import com.example.ui.theme.BrandGreenDark
 import com.example.ui.theme.BrandGreenLight
 import com.example.ui.theme.OffWhite
+import com.example.ui.theme.SoftGray
 import com.example.ui.utils.ArabicLocaleWrapper
 import com.example.viewmodel.AppScreen
+import com.example.viewmodel.AppCurrency
 import com.example.viewmodel.MarketplaceViewModel
 import kotlinx.coroutines.delay
 
@@ -40,6 +42,8 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
     val isUpdateAvailable by viewModel.isUpdateAvailable.collectAsState()
     val unreadNotifications by viewModel.unreadNotificationsCount.collectAsState()
     val notificationsAll by viewModel.notifications.collectAsState()
+    val selectedCurrency by viewModel.selectedCurrency.collectAsState()
+    val exchangeRate by viewModel.usdToSypExchangeRate.collectAsState()
 
     var showNotificationsDrawer by remember { mutableStateOf(false) }
 
@@ -56,7 +60,7 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                            .padding(horizontal = 14.dp, vertical = 8.dp)
                             .windowInsetsPadding(WindowInsets.statusBars),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
@@ -64,31 +68,72 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(
                                 modifier = Modifier
-                                    .size(34.dp)
-                                    .background(BrandGreen, RoundedCornerShape(8.dp)),
+                                    .size(36.dp)
+                                    .background(BrandGreen, RoundedCornerShape(10.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text("+", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                                Text("W", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
                             }
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
-                                Text("وسيط بلاس", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = BrandGreenDark)
-                                Text("Wasit Plus • موثق ومعتمد", color = Color.Gray, fontSize = 9.sp)
+                                Text("وسيط بلاس", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = BrandGreenDark)
+                                Text("1$ = ${exchangeRate.toInt()} ل.س", color = Color.Gray, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                             }
                         }
 
-                        // Network test toggle + Notification Badge
+                        // Network test toggle + Currency Toggle + Notification Badge
                         Row(verticalAlignment = Alignment.CenterVertically) {
+                            // Beautiful, compact dual-pill currency toggle
+                            Row(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(20.dp))
+                                    .background(SoftGray)
+                                    .padding(2.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(20.dp))
+                                        .background(if (selectedCurrency == AppCurrency.SYP) BrandGreen else Color.Transparent)
+                                        .clickable { viewModel.selectCurrency(AppCurrency.SYP) }
+                                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "ل.س",
+                                        color = if (selectedCurrency == AppCurrency.SYP) Color.White else Color.Gray,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(20.dp))
+                                        .background(if (selectedCurrency == AppCurrency.USD) BrandGreen else Color.Transparent)
+                                        .clickable { viewModel.selectCurrency(AppCurrency.USD) }
+                                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "$",
+                                        color = if (selectedCurrency == AppCurrency.USD) Color.White else Color.Gray,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.width(8.dp))
+
                             // Signal trigger to simulate offline state
                             IconButton(onClick = { viewModel.simulateNetworkStatus(!isOnline) }) {
                                 Icon(
                                     imageVector = if (isOnline) Icons.Default.Wifi else Icons.Default.WifiOff,
                                     contentDescription = "الاتصال",
-                                    tint = if (isOnline) BrandGreen else Color.Red
+                                    tint = if (isOnline) BrandGreen else Color.Red,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
-
-                            Spacer(modifier = Modifier.width(4.dp))
 
                             Box(modifier = Modifier.wrapContentSize()) {
                                 IconButton(onClick = {
@@ -98,7 +143,8 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
                                     Icon(
                                         imageVector = Icons.Default.NotificationsNone,
                                         contentDescription = "الإشعارات",
-                                        tint = Color.DarkGray
+                                        tint = Color.DarkGray,
+                                        modifier = Modifier.size(22.dp)
                                     )
                                 }
 
@@ -106,8 +152,8 @@ fun MainLayout(viewModel: MarketplaceViewModel) {
                                     Box(
                                         modifier = Modifier
                                             .align(Alignment.TopEnd)
-                                            .offset(x = (-4).dp, y = 4.dp)
-                                            .size(17.dp)
+                                            .offset(x = (-2).dp, y = 2.dp)
+                                            .size(16.dp)
                                             .background(Color.Red, CircleShape),
                                         contentAlignment = Alignment.Center
                                     ) {

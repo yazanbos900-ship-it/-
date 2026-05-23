@@ -31,6 +31,7 @@ import com.example.ui.theme.BrandGreenLight
 import com.example.ui.theme.OffWhite
 import com.example.viewmodel.AppScreen
 import com.example.viewmodel.MarketplaceViewModel
+import com.example.viewmodel.AppCurrency
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,12 +39,15 @@ fun PostAdScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
     // Current wizard step: 1 = Basic/Category, 2 = Description & Location, 3 = Photo & Confirmation
     var currentStep by remember { mutableStateOf(1) }
 
+    val activeCurrency by viewModel.selectedCurrency.collectAsState()
+    val currencySuffixText = if (activeCurrency == AppCurrency.USD) "دولار أمريكي" else "ليرة سورية"
+
     // Form states
     var title by remember { mutableStateOf("") }
     var priceStr by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf("سيارات") }
+    var category by remember { mutableStateOf("عقارات") }
     var description by remember { mutableStateOf("") }
-    var city by remember { mutableStateOf("الرياض") }
+    var city by remember { mutableStateOf("دمشق") }
     var imageUrl by remember { mutableStateOf("") }
     var productCondition by remember { mutableStateOf("جديد") }
 
@@ -52,8 +56,8 @@ fun PostAdScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
     var priceError by remember { mutableStateOf<String?>(null) }
     var descError by remember { mutableStateOf<String?>(null) }
 
-    val categories = listOf("سيارات", "عقارات", "إلكترونيات", "أثاث وديكور", "أزياء وملابس")
-    val cities = listOf("الرياض", "جدة", "الدمام")
+    val categories = listOf("عقارات", "سيارات", "إلكترونيات", "وظائف", "خدمات", "أخرى")
+    val cities = listOf("دمشق", "حلب", "حمص", "اللاذقية", "طرطوس")
 
     fun validateStep1(): Boolean {
         var isValid = true
@@ -132,8 +136,8 @@ fun PostAdScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
                     OutlinedTextField(
                         value = priceStr,
                         onValueChange = { priceStr = it; if(priceError != null) validateStep1() },
-                        label = { Text("السعر المالي (ريال سعودي)") },
-                        placeholder = { Text("مثال: 4500") },
+                        label = { Text("السعر المالي ($currencySuffixText)") },
+                        placeholder = { Text(if (activeCurrency == AppCurrency.USD) "مثال: 100" else "مثال: 1360000") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         isError = priceError != null,
                         supportingText = priceError?.let { { Text(it, color = Color.Red) } },
@@ -294,7 +298,7 @@ fun PostAdScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text("العنوان: $title", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                             Text("القسم: $category • المدينة: $city", fontSize = 11.sp, color = Color.Gray)
-                            Text("السعر للتداول: $priceStr ريال سعودي", fontSize = 12.sp, color = BrandGreenDark, fontWeight = FontWeight.Bold)
+                            Text("السعر للتداول: $priceStr $currencySuffixText", fontSize = 12.sp, color = BrandGreenDark, fontWeight = FontWeight.Bold)
                             Text("الحالة المحددة: $productCondition", fontSize = 11.sp, color = Color.Gray)
                         }
                     }
@@ -334,7 +338,13 @@ fun PostAdScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier)
                             currentStep = 3
                         } else if (currentStep == 3) {
                             // Submitting!
-                            val finalPrice = priceStr.toDoubleOrNull() ?: 0.0
+                            val priceDouble = priceStr.toDoubleOrNull() ?: 0.0
+                            val exchangeRate = viewModel.usdToSypExchangeRate.value
+                            val finalPrice = if (viewModel.selectedCurrency.value == AppCurrency.SYP) {
+                                priceDouble / exchangeRate
+                            } else {
+                                priceDouble
+                            }
                             viewModel.createAd(title, description, finalPrice, category, city, imageUrl)
                         }
                     },

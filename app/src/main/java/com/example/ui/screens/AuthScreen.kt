@@ -108,7 +108,7 @@ fun AuthScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
                     Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("محفظة وسيط بلاس الإلكترونية", fontSize = 12.sp, color = Color.Gray)
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("${activeUser.balance} ريال", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BrandGreen)
+                        Text(viewModel.formatPrice(activeUser.balance), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = BrandGreen)
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
                             onClick = { viewModel.updateProfileBalance(5000.0) },

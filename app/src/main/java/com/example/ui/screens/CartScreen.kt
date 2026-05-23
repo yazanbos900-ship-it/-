@@ -101,7 +101,7 @@ fun CartScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(cartItems) { item ->
-                        CartItemRow(ad = item, onRemove = { viewModel.removeFromCart(item) })
+                        CartItemRow(ad = item, viewModel = viewModel, onRemove = { viewModel.removeFromCart(item) })
                     }
                 }
 
@@ -129,7 +129,7 @@ fun CartScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text("حساب السلة الصافي:", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                            Text("$totalCost ريال", fontSize = 16.sp, color = BrandGreenDark, fontWeight = FontWeight.Bold)
+                            Text(viewModel.formatPrice(totalCost), fontSize = 16.sp, color = BrandGreenDark, fontWeight = FontWeight.Bold)
                         }
 
                         Spacer(modifier = Modifier.height(14.dp))
@@ -238,7 +238,7 @@ fun CartScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text("الحساب الكلي:", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                            Text("$totalCost ريال", fontSize = 12.sp, color = BrandGreenDark, fontWeight = FontWeight.Bold)
+                            Text(viewModel.formatPrice(totalCost), fontSize = 12.sp, color = BrandGreenDark, fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -279,7 +279,7 @@ fun CartScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun CartItemRow(ad: AdEntity, onRemove: () -> Unit) {
+fun CartItemRow(ad: AdEntity, viewModel: MarketplaceViewModel, onRemove: () -> Unit) {
     Card(
         shape = RoundedCornerShape(10.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -305,7 +305,7 @@ fun CartItemRow(ad: AdEntity, onRemove: () -> Unit) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(ad.title, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(modifier = Modifier.height(2.dp))
-                Text("${ad.price} ريال سعودي", color = BrandGreenDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Text(viewModel.formatPrice(ad.price), color = BrandGreenDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 Text("الموقع: ${ad.city} • بائع: ${ad.sellerName}", fontSize = 10.sp, color = Color.Gray)
             }
 

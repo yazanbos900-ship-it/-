@@ -111,7 +111,7 @@ fun SellerDashboardScreen(viewModel: MarketplaceViewModel, modifier: Modifier = 
 
                             AnalyticsCard(
                                 title = "العائد المتوقع",
-                                value = "$totalEstimatedRevenue ريال",
+                                value = viewModel.formatPrice(totalEstimatedRevenue),
                                 icon = Icons.Default.Payments,
                                 containerColor = Color(0xFFFEF3C7),
                                 contentColor = Color(0xFFD97706),
@@ -257,7 +257,7 @@ fun SellerListingManager(ads: List<AdEntity>, viewModel: MarketplaceViewModel, i
                         Column(modifier = Modifier.weight(1f)) {
                             Text(ad.title, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
                             Spacer(modifier = Modifier.height(4.dp))
-                            Text("${ad.price} ريال سعودي", color = BrandGreenDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(viewModel.formatPrice(ad.price), color = BrandGreenDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
 
                             Spacer(modifier = Modifier.height(4.dp))
 

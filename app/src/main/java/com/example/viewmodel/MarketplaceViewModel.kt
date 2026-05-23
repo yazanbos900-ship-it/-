@@ -22,6 +22,12 @@ enum class AppScreen {
     LOGIN
 }
 
+// Currency selection enum
+enum class AppCurrency {
+    USD,
+    SYP
+}
+
 // User Profile model represented locally (Offline-first & Firebase simulated auth)
 data class UserSession(
     val isLoggedIn: Boolean = true, // Logged in by default with sample user for smooth initial UX
@@ -62,6 +68,34 @@ class MarketplaceViewModel(application: Application) : AndroidViewModel(applicat
 
     private val _isUpdateAvailable = MutableStateFlow(false)
     val isUpdateAvailable: StateFlow<Boolean> = _isUpdateAvailable.asStateFlow()
+
+    // Currency Settings (Offline-first dynamic conversion)
+    private val _selectedCurrency = MutableStateFlow(AppCurrency.SYP) // Default to Syrian Pound as user requested
+    val selectedCurrency: StateFlow<AppCurrency> = _selectedCurrency.asStateFlow()
+
+    private val _usdToSypExchangeRate = MutableStateFlow(13600.0) // Admin configurable rate, initially 13600
+    val usdToSypExchangeRate: StateFlow<Double> = _usdToSypExchangeRate.asStateFlow()
+
+    fun selectCurrency(currency: AppCurrency) {
+        _selectedCurrency.value = currency
+    }
+
+    fun updateExchangeRate(rate: Double) {
+        _usdToSypExchangeRate.value = rate
+        addNotification("تحديث سعر الصرف 💹", "تم تحديث سعر صرف الدولار مقابل الليرة السورية إلى ${rate.toInt()} ل.س من قبل الإدارة.")
+    }
+
+    fun formatPrice(priceInUsd: Double): String {
+        return when (_selectedCurrency.value) {
+            AppCurrency.USD -> {
+                String.format("%.2f", priceInUsd).removeSuffix(".00").removeSuffix(".0") + " $"
+            }
+            AppCurrency.SYP -> {
+                val priceInSyp = priceInUsd * _usdToSypExchangeRate.value
+                String.format("%,.0f", priceInSyp) + " ل.س"
+            }
+        }
+    }
 
     // 1. Identity & Auth State (Simulated FirebaseAuth and Local persistence)
     private val _currentUser = MutableStateFlow(UserSession())
@@ -112,7 +146,7 @@ class MarketplaceViewModel(application: Application) : AndroidViewModel(applicat
     // Filtered Ads combining flow
     @Suppress("UNCHECKED_CAST")
     val filteredAds: StateFlow<List<AdEntity>> = combine(
-        activeAds, searchQuery, selectedCategory, selectedCity, minPrice, maxPrice
+        activeAds, searchQuery, selectedCategory, selectedCity, minPrice, maxPrice, selectedCurrency, usdToSypExchangeRate
     ) { array ->
         val ads = array[0] as List<AdEntity>
         val query = array[1] as String
@@ -120,13 +154,16 @@ class MarketplaceViewModel(application: Application) : AndroidViewModel(applicat
         val city = array[3] as String
         val min = array[4] as Double?
         val max = array[5] as Double?
+        val currentCurrency = array[6] as AppCurrency
+        val rate = array[7] as Double
 
         ads.filter { ad ->
             val matchesQuery = query.isEmpty() || ad.title.contains(query, ignoreCase = true) || ad.description.contains(query, ignoreCase = true)
             val matchesCategory = category == "الكل" || ad.category == category
             val matchesCity = city == "الكل" || ad.city == city
-            val matchesMinPrice = min == null || ad.price >= min
-            val matchesMaxPrice = max == null || ad.price <= max
+            val adPriceActive = if (currentCurrency == AppCurrency.USD) ad.price else ad.price * rate
+            val matchesMinPrice = min == null || adPriceActive >= min
+            val matchesMaxPrice = max == null || adPriceActive <= max
             matchesQuery && matchesCategory && matchesCity && matchesMinPrice && matchesMaxPrice
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -442,7 +479,7 @@ class MarketplaceViewModel(application: Application) : AndroidViewModel(applicat
             delay(2000)
             val autoReplies = listOf(
                 "أهلاً بك، نعم الصنف متوفر حالياً والسعر نهائي.",
-                "مرحباً! يمكنك الفحص والمعاينة في أي وقت يناسبك بالرياض.",
+                "مرحباً! يمكنك الفحص والمعاينة في أي وقت يناسبك بدمشق.",
                 "تمام، هل تود إتمام الشراء عبر المحادثة أو حجز موعد للمعاينة؟",
                 "شكراً لتواصلك، تواصل معي هاتفياً على رقمي المسجل في الإعلان لتفاصيل أسرع."
             )

@@ -152,7 +152,7 @@ fun AdDetailsScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifi
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${ad.price} ريال سعودي",
+                            text = viewModel.formatPrice(ad.price),
                             color = BrandGreenDark,
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold
@@ -436,7 +436,7 @@ fun AdDetailsScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifi
                     OutlinedTextField(
                         value = clientAddress,
                         onValueChange = { clientAddress = it },
-                        placeholder = { Text("مثال: الرياض - حي الصحافة - شارع العليا", fontSize = 12.sp) },
+                        placeholder = { Text("مثال: دمشق - حي الشعلان - شارع الميسات", fontSize = 12.sp) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         shape = RoundedCornerShape(8.dp)
@@ -478,7 +478,7 @@ fun AdDetailsScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifi
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text("السعر الإجمالي للسلعة:", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                            Text("${ad.price} ريال", fontSize = 13.sp, color = BrandGreenDark, fontWeight = FontWeight.Bold)
+                            Text(viewModel.formatPrice(ad.price), fontSize = 13.sp, color = BrandGreenDark, fontWeight = FontWeight.Bold)
                         }
                     }
 

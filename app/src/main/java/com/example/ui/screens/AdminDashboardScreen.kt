@@ -20,6 +20,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import com.example.viewmodel.AppCurrency
 import com.example.data.AdEntity
 import com.example.ui.theme.BrandGreen
 import com.example.ui.theme.BrandGreenDark
@@ -32,6 +35,12 @@ import com.example.viewmodel.MarketplaceViewModel
 fun AdminDashboardScreen(viewModel: MarketplaceViewModel, modifier: Modifier = Modifier) {
     val advertisements by viewModel.advertisements.collectAsState()
     val ordersList by viewModel.ordersList.collectAsState()
+
+    val currentExchangeRate by viewModel.usdToSypExchangeRate.collectAsState()
+    var exchangeRateStr by remember { mutableStateOf("") }
+    LaunchedEffect(currentExchangeRate) {
+        exchangeRateStr = currentExchangeRate.toInt().toString()
+    }
 
     // Filter pending ads
     val pendingAdsList = advertisements.filter { it.status == "PENDING" }
@@ -81,6 +90,57 @@ fun AdminDashboardScreen(viewModel: MarketplaceViewModel, modifier: Modifier = M
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+
+            // Section: Admin Exchange Rate management
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                shape = RoundedCornerShape(12.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text("إدارة سعر الصرف للعملة في وسيط بلاس", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = BrandGreenDark)
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text("تحديد قيمة 1 دولار أمريكي ($) مقابل الليرة السورية (ل.س)", fontSize = 11.sp, color = Color.Gray)
+                    
+                    Spacer(modifier = Modifier.height(8.dp))
+                    
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = exchangeRateStr,
+                            onValueChange = { exchangeRateStr = it },
+                            placeholder = { Text("مثال: 13600") },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier.weight(1f),
+                            singleLine = true,
+                            shape = RoundedCornerShape(8.dp),
+                            label = { Text("سعر الصرف (ل.س)", fontSize = 11.sp) }
+                        )
+                        
+                        Button(
+                            onClick = {
+                                val rateVal = exchangeRateStr.toDoubleOrNull()
+                                if (rateVal != null && rateVal > 0.0) {
+                                    viewModel.updateExchangeRate(rateVal)
+                                }
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),
+                            shape = RoundedCornerShape(8.dp),
+                            modifier = Modifier.height(52.dp)
+                        ) {
+                            Text("تحديث العملة", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Section: Pending Ads List
             Text(
@@ -194,7 +254,7 @@ fun AdminApprovalRow(ad: AdEntity, viewModel: MarketplaceViewModel) {
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "السعر المدخل: ${ad.price} ريال • المدينة: ${ad.city}",
+                        text = "السعر المدخل: ${viewModel.formatPrice(ad.price)} • المدينة: ${ad.city}",
                         fontSize = 11.sp,
                         color = Color.Gray
                     )
